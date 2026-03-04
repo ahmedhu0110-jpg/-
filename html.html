@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو إلكتروني</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cafe-black': '#0a0a0a',
+                        'cafe-dark': '#121212',
+                        'theme-yellow': '#facc15', /* أصفر */
+                        'theme-darkred': '#7f1d1d', /* أحمر غامق */
+                    },
+                    fontFamily: {
+                        title: ['"Aref Ruqaa"', 'serif'],
+                        body: ['"Cairo"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+            /* خلفية متدرجة بلمسة أحمر غامق */
+            background-image: radial-gradient(circle at 50% 0%, #2a0a0a 0%, #0a0a0a 80%);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        /* سكرول بار أصفر وأحمر غامق */
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #facc15, #7f1d1d); border-radius: 10px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* --- Yellow & Dark Red Shine Effect --- */
+        .metallic-text {
+            background: linear-gradient(to right, #facc15, #fef08a, #7f1d1d, #facc15, #991b1b);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+        }
+        .metallic-bg {
+            background: linear-gradient(to right, #facc15, #7f1d1d, #facc15, #7f1d1d);
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+            color: #fff !important;
+            border: none;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .dotted-leader {
+            flex-grow: 1;
+            border-bottom: 2px dotted #444;
+            margin: 0 15px;
+            position: relative;
+            top: -6px;
+            opacity: 0.5;
+            transition: border-color 0.3s ease;
+        }
+
+        .menu-item:hover .dotted-leader { border-color: #facc15; opacity: 0.8; }
+        .menu-item:hover .item-name { color: #facc15; transform: translateX(-5px); }
+        .item-name { transition: all 0.3s ease; }
+
+        .social-btn {
+            background: rgba(37, 211, 102, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .bg-whatsapp { background-color: #25D366 !important; color: white !important; border: none; }
+        .bg-whatsapp:hover { box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4) !important; background-color: #20b858 !important; }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease-in-out, opacity 0.5s ease-in-out, margin 0.5s ease-in-out;
+            opacity: 0;
+            margin-top: 0;
+        }
+        .accordion-content.open { max-height: 2000px; opacity: 1; margin-top: 1.5rem; }
+        .accordion-icon { transition: transform 0.4s ease; }
+        .accordion-header.open .accordion-icon { transform: rotate(180deg); }
+
+        .nav-chip {
+            white-space: nowrap; padding: 0.4rem 1.25rem; border-radius: 9999px;
+            background: rgba(250, 204, 21, 0.05); border: 1px solid rgba(250, 204, 21, 0.2);
+            color: white; font-weight: 600; transition: all 0.3s ease; cursor: pointer; font-size: 0.9rem;
+        }
+        .nav-chip.active, .nav-chip:hover { 
+            background: linear-gradient(to right, #facc15, #991b1b); color: white; border-color: transparent; font-weight: 700; 
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+        }
+
+        .menu-card {
+            background: #121212; border: 1px solid rgba(250, 204, 21, 0.15); box-shadow: 0 15px 35px -5px rgba(0,0,0,0.9); position: relative;
+            transition: all 0.4s ease;
+        }
+        .menu-card:hover {
+            border-color: rgba(250, 204, 21, 0.5);
+            box-shadow: 0 15px 40px rgba(127, 29, 29, 0.4);
+            transform: translateY(-5px);
+        }
+        .menu-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, #facc15, #7f1d1d, transparent); opacity: 0.8; z-index: 20;
+        }
+
+        #scrollTopBtn {
+            position: fixed; bottom: 6rem; left: 1.5rem; width: 3rem; height: 3rem; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 1.25rem; box-shadow: 0 4px 20px rgba(250, 204, 21, 0.6); cursor: pointer; opacity: 0; visibility: hidden;
+            transform: translateY(20px); transition: all 0.4s ease; z-index: 998;
+        }
+        #scrollTopBtn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        /* Cart & Toast Styles */
+        #cartSidebar {
+            position: fixed; top: 0; right: -100%; width: 100%; max-width: 420px; height: 100%;
+            background: #121212; z-index: 1000; transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+            box-shadow: -15px 0 40px rgba(0,0,0,0.9); border-left: 2px solid #7f1d1d;
+        }
+        #cartSidebar.open { right: 0; }
+        
+        #toast {
+            position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%);
+            padding: 14px 28px; border-radius: 9999px;
+            font-weight: bold; box-shadow: 0 10px 40px rgba(250, 204, 21, 0.5); z-index: 1001;
+            transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #facc15;
+        }
+        #toast.show { bottom: 40px; }
+
+        .add-to-cart-btn {
+            background: rgba(127, 29, 29, 0.2);
+            color: #facc15;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .add-to-cart-btn:hover { 
+            transform: scale(1.2) rotate(90deg); 
+            background: linear-gradient(to right, #facc15, #991b1b);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
+            border-color: transparent;
+        }
+        .add-to-cart-btn:active { transform: scale(0.9) rotate(0deg); }
+
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .btn-checkout { animation: pulse-whatsapp 2s infinite; }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+        .shake-anim { animation: shake 0.4s ease-in-out; border-color: #ef4444 !important; }
+        
+        .cart-action-btn { transition: all 0.2s; }
+        .cart-action-btn:active { transform: scale(0.8); }
+
+        @keyframes breathe-yellow {
+            0%, 100% { box-shadow: 0 0 8px rgba(250, 204, 21, 0.1); border-color: rgba(250, 204, 21, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(250, 204, 21, 0.6); border-color: rgba(250, 204, 21, 0.8); }
+        }
+        .name-input-breathe { animation: breathe-yellow 2.5s infinite ease-in-out; }
+
+        /* Floating +1 Animation */
+        .floating-plus {
+            position: fixed;
+            color: #facc15;
+            font-weight: 900;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 9999;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+            animation: floatUp 0.8s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="font-body antialiased relative pb-24">
+
+    <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-[997] flex gap-4 px-6 py-3 rounded-full bg-cafe-black/80 backdrop-blur-md border border-gray-800 shadow-[0_0_20px_rgba(0,0,0,0.8)] pointer-events-auto">
+        <a href="https://wa.me/201140861519" target="_blank" rel="noopener noreferrer" class="social-btn bg-whatsapp w-12 h-12 flex items-center justify-center rounded-full text-2xl"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <button onclick="toggleCart()" class="metallic-bg fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-[0_0_25px_rgba(250,204,21,0.6)] z-[998] flex items-center justify-center text-xl transition-transform hover:scale-110">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartBadge" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full border-2 border-cafe-dark scale-0 transition-transform duration-300">0</span>
+    </button>
+
+    <header class="relative pt-24 pb-16 flex flex-col items-center justify-center overflow-hidden bg-cover bg-center" style="background-image: url('https://res.cloudinary.com/dhlxcif1m/image/upload/v1771686256/sumb5aoqkead9fgk44fc.jpg');">
+        <div class="absolute inset-0 bg-black/75"></div>
+        <div class="absolute top-0 left-0 w-full h-full opacity-40 pointer-events-none z-0">
+            <div class="absolute top-10 right-10 w-32 h-32 bg-yellow-500 rounded-full blur-[90px]"></div>
+            <div class="absolute bottom-10 left-10 w-40 h-40 bg-red-900 rounded-full blur-[110px]"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-lg mx-auto bg-[#121212]/80 backdrop-blur-md border border-yellow-500/50 rounded-2xl p-6 text-center shadow-[0_10px_30px_rgba(0,0,0,0.8)] mx-4 mt-8">
+            <h3 class="text-xl md:text-2xl font-bold metallic-text mb-4 drop-shadow-md">✨ اهلا وسهلا بك عميلي العزيز ✨</h3>
+            <p class="text-white font-semibold mb-2 text-sm md:text-base">احنا بنوفرلك موقع خاص بيكم مجاني بدون استضافه</p>
+            <p class="text-gray-400 text-xs md:text-sm mb-1">بمعني انو هيكون خاص بيك ولكل الي معاه اللينك</p>
+            <p class="text-gray-400 text-xs md:text-sm mb-3">لكن مش بيظهر في جوجل لو تم البحث عنه</p>
+            <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-red-800 to-transparent mx-auto mb-3"></div>
+            <p class="text-yellow-400 font-bold text-sm md:text-base">وده بيكون لو عايز تعمل منيو إلكتروني سريع بدل الورق</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10 mt-8">
+
+        <div class="sticky top-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-xl pt-4 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-yellow-500/30 shadow-[0_10px_30px_rgba(0,0,0,0.9)] mb-2 transition-all duration-300 rounded-b-xl sm:rounded-none">
+            <div class="relative w-full max-w-md mx-auto mb-4">
+                <input type="text" id="searchInput" placeholder="ابحث عن مشروبك المفضل..." 
+                       class="w-full bg-[#121212] border border-yellow-500/40 rounded-full py-2.5 pr-12 pl-4 text-white placeholder-gray-500 focus:outline-none focus:border-red-800 focus:ring-1 focus:ring-red-800 transition-all shadow-lg text-sm md:text-base">
+                <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-red-800"></i>
+            </div>
+            
+            <div class="flex overflow-x-auto hide-scrollbar gap-2 pb-1 px-1 snap-x">
+                <button onclick="scrollToSection('hot-drinks', this)" class="nav-chip active snap-start">ساخن</button>
+                <button onclick="scrollToSection('sahlab', this)" class="nav-chip snap-start">سحلب</button>
+                <button onclick="scrollToSection('fresh-juices', this)" class="nav-chip snap-start">عصائر</button>
+                <button onclick="scrollToSection('soda', this)" class="nav-chip snap-start">صودا</button>
+                <button onclick="scrollToSection('milkshake', this)" class="nav-chip snap-start">ميلك شيك</button>
+                <button onclick="scrollToSection('cocktails', this)" class="nav-chip snap-start">كوكتيلات</button>
+                <button onclick="scrollToSection('ice-cream', this)" class="nav-chip snap-start">آيس كريم</button>
+                <button onclick="scrollToSection('rice-pudding', this)" class="nav-chip snap-start">حلو</button>
+                <button onclick="scrollToSection('special-corner', this)" class="nav-chip snap-start">ركن مميز</button>
+            </div>
+        </div>
+
+        <div id="emptySearch" class="hidden flex-col items-center justify-center py-12 text-center animate-pulse">
+            <div class="bg-cafe-dark rounded-full w-20 h-20 flex items-center justify-center mb-4 border border-yellow-500/20 shadow-[0_0_15px_rgba(250,204,21,0.2)]">
+                <i class="fas fa-search-minus text-4xl text-yellow-500"></i>
+            </div>
+            <h3 class="text-xl font-bold metallic-text mb-2">عفواً، لم نجد ما تبحث عنه!</h3>
+            <p class="text-gray-400 text-sm">جرب كتابة اسم المشروب بطريقة أخرى.</p>
+        </div>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/33/7e/c0/337ec0bb236800d4153acbf975ff6810.jpg" alt="المشروبات الساخنة" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-mug-hot text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">المشروبات الساخنة</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('قهوة تركي', 20, 'hot')}
+                            ${generateMenuItem('قهوة فرنساوي', 25, 'hot')}
+                            ${generateMenuItem('قهوة بندق', 25, 'hot')}
+                            ${generateMenuItem('نسكافيه بلاك', 20, 'hot')}
+                            ${generateMenuItem('نسكافيه حليب', 25, 'hot')}
+                            ${generateMenuItem('اسبريسو', 25, 'hot')}
+                            ${generateMenuItem('أمريكانو', 20, 'hot')}
+                            ${generateMenuItem('كابتشينو', 30, 'hot')}
+                            ${generateMenuItem('لاتيه', 35, 'hot')}
+                            ${generateMenuItem('باور', 25, 'hot')}
+                            ${generateMenuItem('بريو سخن', 30, 'hot')}
+                            ${generateMenuItem('هوت شوكليت', 30, 'hot')}
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('كاكاو', 25, 'hot')}
+                            ${generateMenuItem('شاي', 10, 'hot')}
+                            ${generateMenuItem('شاي باكيت', 15, 'hot')}
+                            ${generateMenuItem('شاي حليب', 15, 'hot')}
+                            ${generateMenuItem('يانسون', 10, 'hot')}
+                            ${generateMenuItem('جنزبيل', 10, 'hot')}
+                            ${generateMenuItem('جنزبيل حليب', 15, 'hot')}
+                            ${generateMenuItem('قرفة', 10, 'hot')}
+                            ${generateMenuItem('قرفة حليب', 15, 'hot')}
+                            ${generateMenuItem('كركديه', 10, 'hot')}
+                            ${generateMenuItem('هوت سيدر', 20, 'hot')}
+                            ${generateMenuItem('ليمون ساخن', 10, 'hot')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/a4/7a/8d/a47a8d0248193210063e9da35480d16b.jpg" alt="السحلب" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-mug-hot text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">السحلب</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('سحلب مكسرات', 25, 'sahlab')}
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('سحلب فواكه', 35, 'sahlab')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/9a/6a/fb/9a6afb2d0b80febb7ce9d744e1f0c6f3.jpg" alt="عصائر فريش" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-glass-citrus text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">عصائر فريش</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('موز', 25, 'juice')}
+                            ${generateMenuItem('بلح', 25, 'juice')}
+                            ${generateMenuItem('كيوي', 30, 'juice')}
+                            ${generateMenuItem('تفاح', 25, 'juice')}
+                            ${generateMenuItem('لمون', 20, 'juice')}
+                            ${generateMenuItem('دوم حليب', 20, 'juice')}
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('مانجا', 30, 'juice')}
+                            ${generateMenuItem('جوافة', 25, 'juice')}
+                            ${generateMenuItem('بطيخ', 25, 'juice')}
+                            ${generateMenuItem('فراولة', 30, 'juice')}
+                            ${generateMenuItem('عصير كوكتيل', 30, 'juice')}
+                            ${generateMenuItem('فرابتشينو', 35, 'juice')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/8e/c8/b6/8ec8b622d6d7135bc9c53e3065e5af08.jpg" alt="الصودا" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-bottle-water text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">الصودا</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('كوكاكولا', 20, 'soda')}
+                            ${generateMenuItem('فانتا', 20, 'soda')}
+                            ${generateMenuItem('سفن اب', 20, 'soda')}
+                            ${generateMenuItem('ستينج', 20, 'soda')}
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            ${generateMenuItem('بريل', 25, 'soda')}
+                            ${generateMenuItem('فيروز', 25, 'soda')}
+                            ${generateMenuItem('مياه صغيره', 10, 'soda')}
+                            ${generateMenuItem('مياه كبيره', 15, 'soda')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/28/b4/c1/28b4c1c8effe5d8d086b3288441e1a90.jpg" alt="ميلك شيك" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-blender text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">ميلك شيك</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content flex flex-col gap-4">
+                    ${generateMenuItem('ميلك شيك فانيليا', 40, 'milkshake')}
+                    ${generateMenuItem('ميلك شيك مانجا', 40, 'milkshake')}
+                    ${generateMenuItem('ميلك شيك فراولة', 40, 'milkshake')}
+                    ${generateMenuItem('أيس بوريو', 50, 'milkshake')}
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/7f/a9/63/7fa9637a00bf54f1b48edf67ca5e78f0.jpg" alt="كوكتيلات" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-martini-glass-citrus text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">كوكتيلات</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content flex flex-col gap-4">
+                    ${generateMenuItem('كوكتيل مميز', 50, 'cocktail')}
+                    ${generateMenuItem('قنبلة', 60, 'cocktail')}
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/1200x/22/a7/d0/22a7d0ce7700f7169b5990609f5d458f.jpg" alt="الآيس كريم والزبادي" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-ice-cream text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">الآيس كريم والزبادي</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-yellow-400 text-sm mb-1 border-b border-yellow-500/30 pb-1">الآيس كريم</h3>
+                            ${generateMenuItem('ميكس 4 بولة', 25, 'icecream')}
+                            ${generateMenuItem('ميكس 5 بولة', 30, 'icecream')}
+                            ${generateMenuItem('فواكه', 35, 'icecream')}
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-yellow-400 text-sm mb-1 border-b border-yellow-500/30 pb-1">الزبادي</h3>
+                            ${generateMenuItem('زبادي سادة', 25, 'icecream')}
+                            ${generateMenuItem('زبادي مانجا', 35, 'icecream')}
+                            ${generateMenuItem('زبادي فراولة', 35, 'icecream')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/77/9e/63/779e63849edfa767274a125c1d6f21fd.jpg" alt="أرز بلبن والحلو" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-bowl-rice text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">أرز بلبن والحلو</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-yellow-400 text-sm mb-1 border-b border-yellow-500/30 pb-1">أرز بلبن</h3>
+                            ${generateMenuItem('أوريو', 30, 'sweet')}
+                            ${generateMenuItem('مكسرات', 25, 'sweet')}
+                            ${generateMenuItem('بسبوسة', 30, 'sweet')}
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-yellow-400 text-sm mb-1 border-b border-yellow-500/30 pb-1">الحلو</h3>
+                            ${generateMenuItem('بسبوسة مكسرات', 25, 'sweet')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-card rounded-2xl overflow-hidden flex flex-col mb-8">
+            <div class="relative w-full h-72 sm:h-80 md:h-[24rem]">
+                <img src="https://i.pinimg.com/736x/96/76/23/9676236929ace4bd2a860ba7a8c1e948.jpg" alt="الركن المميز" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent"></div>
+            </div>
+            <div class="p-6 pt-0 relative z-10 -mt-12">
+                <div class="accordion-header flex items-center justify-between cursor-pointer group" onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-3 bg-gradient-to-r from-[rgba(127,29,29,0.3)] to-[rgba(250,204,21,0.05)] backdrop-blur-md px-5 py-3 rounded-2xl border border-yellow-500/30 shadow-lg">
+                        <i class="fas fa-star text-yellow-400 text-xl drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        <h2 class="text-xl md:text-2xl font-bold metallic-text drop-shadow-md">الركن المميز</h2>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-yellow-500/30">
+                        <i class="fas fa-chevron-down text-yellow-400 text-lg accordion-icon"></i>
+                    </div>
+                </div>
+                <div class="accordion-content flex flex-col gap-4">
+                    ${generateMenuItem('حمص الشام', 25, 'special')}
+                    ${generateMenuItem('كنافة حليب بالقشطة', 35, 'special')}
+                    ${generateMenuItem('طاجن أم علي بالقشطة', 50, 'special')}
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="cartOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[999] hidden" onclick="toggleCart()"></div>
+    <div id="cartSidebar" class="flex flex-col">
+        <div class="p-6 border-b border-yellow-500/40 flex justify-between items-center bg-[#0a0a0a]">
+            <h2 class="text-2xl font-bold metallic-text"><i class="fas fa-shopping-bag ml-2"></i> سلة الطلبات</h2>
+            <button onclick="toggleCart()" class="text-yellow-400 hover:text-white transition w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center border border-yellow-500/30"><i class="fas fa-times text-lg"></i></button>
+        </div>
+        
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 flex flex-col gap-3 bg-[#121212]">
+            <div class="text-center text-gray-500 mt-10"><i class="fas fa-shopping-basket text-4xl mb-3 opacity-50"></i><br>السلة فارغة حالياً</div>
+        </div>
+
+        <div class="px-6 py-4 bg-[#0a0a0a] border-t border-yellow-500/40 shadow-[0_-10px_30px_rgba(250,204,21,0.1)]">
+            <label class="block text-yellow-400 text-sm font-bold mb-3"><i class="fas fa-user ml-1"></i> اسمك الكريم:</label>
+            <div class="transition-all duration-300 relative group mb-5">
+                <input type="text" id="customerName" placeholder="أدخل اسمك هنا..." class="name-input-breathe w-full bg-[#121212] rounded-xl py-3 px-4 pl-10 text-white font-bold focus:outline-none focus:border-yellow-400 transition duration-300">
+                <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-yellow-600 group-hover:text-yellow-400 transition-colors duration-300"></i>
+            </div>
+
+            <label class="block text-red-500 text-sm font-bold mb-3"><i class="fas fa-map-marker-alt ml-1"></i> رقم الطاولة:</label>
+            <div id="tableInputContainer" class="transition-all duration-300 relative group">
+                <input type="number" id="tableNumber" placeholder="أدخل رقم الطاولة هنا..." class="w-full bg-[#121212] border border-yellow-500/40 rounded-xl py-3 px-4 pl-10 text-white font-bold focus:outline-none focus:border-red-800 focus:ring-1 focus:ring-red-800 transition duration-300 shadow-inner">
+                <i class="fas fa-chair absolute left-4 top-1/2 transform -translate-y-1/2 text-red-800"></i>
+            </div>
+        </div>
+
+        <div class="p-6 bg-[#0a0a0a]">
+            <div class="flex justify-between items-center mb-4 bg-gradient-to-r from-[rgba(250,204,21,0.2)] to-transparent p-4 rounded-xl border border-yellow-500/30">
+                <span class="text-lg text-gray-200 font-bold">الإجمالي:</span>
+                <span id="cartTotal" class="text-3xl font-bold metallic-text">0 ج</span>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="clearCart()" class="flex-1 bg-[#1a1a1a] text-red-500 border border-red-900/50 py-3 rounded-xl hover:bg-red-900 hover:text-white active:scale-95 transition font-bold"><i class="fas fa-trash-alt"></i> مسح</button>
+                <button onclick="handleCheckout()" class="btn-checkout flex-[2] bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white py-3 rounded-xl hover:scale-105 active:scale-95 transition duration-300 font-bold flex justify-center items-center gap-2">
+                    <i class="fab fa-whatsapp text-2xl"></i> إرسال الفاتورة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="metallic-bg text-black font-bold">تمت الإضافة للسلة ✨</div>
+
+    <footer class="mt-8 pb-12 text-center text-gray-500 text-sm relative z-10">
+        <p class="text-lg font-bold text-yellow-400 animate-pulse">يلا اعمل المنيو بتاعك باقل سعر</p>
+        <p class="mt-3 text-xs opacity-60"><i class="fas fa-clock text-red-800 mr-1"></i> مفتوح 24 ساعة</p>
+    </footer>
+
+    <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="metallic-bg" title="العودة للأعلى">
+        <i class="fas fa-arrow-up text-black"></i>
+    </button>
+
+    <script>
+        // --- Template Generator ---
+        const templateReplacements = document.body.innerHTML;
+        document.body.innerHTML = templateReplacements.replace(/\$\{generateMenuItem\('(.*?)',\s*(\d+),\s*'(.*?)'\)\}/g, 
+            '<div class="menu-item flex items-center justify-between group"><span class="item-name font-semibold text-gray-200 group-hover:text-yellow-400 transition-colors">$1</span><div class="dotted-leader"></div><div class="flex items-center gap-3"><span class="text-yellow-400 font-bold">$2 ج</span><button onclick="addToCart(event, \'$1\', $2, \'$3\')" class="add-to-cart-btn w-8 h-8 rounded-full flex items-center justify-center"><i class="fas fa-plus text-sm"></i></button></div></div>'
+        );
+
+        // --- أصوات تفاعلية قصيرة ---
+        const sfx = {
+            add_item: 'https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3', 
+            nav_click: 'https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3', 
+            increase: 'https://assets.mixkit.co/active_storage/sfx/1114/1114-preview.mp3', 
+            decrease: 'https://assets.mixkit.co/active_storage/sfx/1115/1115-preview.mp3', 
+            remove: 'https://assets.mixkit.co/active_storage/sfx/2572/2572-preview.mp3', 
+            clear: 'https://assets.mixkit.co/active_storage/sfx/2059/2059-preview.mp3', 
+            openCart: 'https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3', 
+            closeCart: 'https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3', 
+            accordion: 'https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3', 
+            checkout: 'https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3' 
+        };
+
+        const preloadedSounds = {};
+        for (let key in sfx) {
+            preloadedSounds[key] = new Audio(sfx[key]);
+            preloadedSounds[key].load(); 
+        }
+
+        function playSound(type) {
+            if(preloadedSounds[type]) {
+                let audio = preloadedSounds[type].cloneNode();
+                
+                if (type === 'add_item' || type === 'nav_click') {
+                    audio.volume = 1.0; 
+                } else if (type === 'checkout') {
+                    audio.volume = 0.8;
+                } else {
+                    audio.volume = 0.6;
+                }
+
+                audio.play().catch(e => console.log('Sound error', e));
+
+                if (type !== 'checkout' && type !== 'openCart' && type !== 'closeCart') {
+                    setTimeout(() => {
+                        let fadeOut = setInterval(() => {
+                            if (audio.volume > 0.1) {
+                                audio.volume -= 0.1;
+                            } else {
+                                audio.pause();
+                                clearInterval(fadeOut);
+                            }
+                        }, 10);
+                    }, 200); 
+                }
+            }
+        }
+
+        // --- Assign IDs dynamically ---
+        const sectionIds = ['hot-drinks', 'sahlab', 'fresh-juices', 'soda', 'milkshake', 'cocktails', 'ice-cream', 'rice-pudding', 'special-corner'];
+        document.querySelectorAll('.menu-card').forEach((card, index) => {
+            if(sectionIds[index]) {
+                card.id = sectionIds[index];
+                card.style.scrollMarginTop = "160px";
+            }
+        });
+
+        // --- Accordion Logic ---
+        function toggleAccordion(headerElement) {
+            playSound('accordion');
+            const content = headerElement.nextElementSibling;
+            const isOpen = headerElement.classList.contains('open');
+            if (!isOpen) {
+                headerElement.classList.add('open');
+                content.classList.add('open');
+            } else {
+                headerElement.classList.remove('open');
+                content.classList.remove('open');
+            }
+        }
+
+        function scrollToSection(id, btnElement) {
+            playSound('nav_click');
+            const section = document.getElementById(id);
+            if (section) {
+                document.querySelectorAll('.nav-chip').forEach(btn => btn.classList.remove('active'));
+                if(btnElement) btnElement.classList.add('active');
+                
+                const header = section.querySelector('.accordion-header');
+                const content = section.querySelector('.accordion-content');
+                if (!header.classList.contains('open')) {
+                    header.classList.add('open');
+                    content.classList.add('open');
+                }
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const topBtn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 400) topBtn.classList.add('show');
+            else topBtn.classList.remove('show');
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const menuCards = document.querySelectorAll('.menu-card');
+        const emptySearch = document.getElementById('emptySearch');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.trim().toLowerCase();
+                let anyCardVisible = false;
+
+                menuCards.forEach(card => {
+                    let hasVisibleItems = false;
+                    const menuItems = card.querySelectorAll('.menu-item');
+                    const accordionContent = card.querySelector('.accordion-content');
+                    const accordionHeader = card.querySelector('.accordion-header');
+
+                    menuItems.forEach(item => {
+                        const itemName = item.querySelector('.item-name').textContent.toLowerCase();
+                        if (itemName.includes(searchTerm)) {
+                            item.style.display = 'flex';
+                            hasVisibleItems = true;
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+
+                    if (hasVisibleItems) {
+                        card.style.display = 'flex';
+                        anyCardVisible = true;
+                        if (searchTerm !== '') {
+                            accordionHeader.classList.add('open');
+                            accordionContent.classList.add('open');
+                        }
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (searchTerm !== '' && !anyCardVisible) emptySearch.style.display = 'flex';
+                else emptySearch.style.display = 'none';
+            });
+        }
+
+        // ==========================================
+        //         CART & WHATSAPP LOGIC
+        // ==========================================
+        
+        let cart = [];
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            if(sidebar.classList.contains('open')) {
+                playSound('closeCart');
+                sidebar.classList.remove('open');
+                document.getElementById('cartOverlay').classList.add('hidden');
+            } else {
+                playSound('openCart');
+                sidebar.classList.add('open');
+                document.getElementById('cartOverlay').classList.remove('hidden');
+            }
+        }
+
+        function createFloatingPlus(x, y) {
+            const el = document.createElement('div');
+            el.innerText = '+1';
+            el.className = 'floating-plus';
+            el.style.left = (x - 10) + 'px';
+            el.style.top = (y - 10) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 800);
+        }
+
+        function addToCart(event, name, price, category = 'default') {
+            playSound('add_item');
+            
+            if (event && event.clientX) {
+                createFloatingPlus(event.clientX, event.clientY);
+            }
+
+            const existing = cart.find(item => item.name === name);
+            if (existing) existing.quantity++;
+            else cart.push({ name, price, quantity: 1 });
+            
+            updateCartUI();
+            showToast(`تم إضافة ${name} ✨`);
+            
+            const badge = document.getElementById('cartBadge');
+            badge.style.transform = 'scale(1.4)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 200);
+        }
+
+        function updateQuantity(name, change) {
+            const item = cart.find(i => i.name === name);
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(name);
+            } else {
+                if (change > 0) playSound('increase');
+                else playSound('decrease');
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(name) {
+            playSound('remove');
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if(cart.length === 0) return;
+            playSound('clear');
+            cart = [];
+            updateCartUI();
+            showToast("تم مسح السلة!");
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalEl = document.getElementById('cartTotal');
+            const badge = document.getElementById('cartBadge');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.classList.remove('scale-0');
+            } else {
+                badge.classList.add('scale-0');
+            }
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-500 mt-10"><i class="fas fa-shopping-basket text-4xl mb-3 opacity-50"></i><br>السلة فارغة حالياً</div>';
+                totalEl.innerText = '0 ج';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <div class="bg-[#1a1a1a] p-3 rounded-xl border border-yellow-500/20 flex justify-between items-center transition hover:border-red-800/50">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-white text-sm mb-1">${item.name}</h4>
+                            <div class="text-yellow-400 font-bold">${itemTotal} ج</div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-black/50 rounded-lg p-1">
+                            <button onclick="updateQuantity('${item.name}', 1)" class="cart-action-btn w-8 h-8 rounded-md bg-gradient-to-br from-yellow-500 to-yellow-600 text-black shadow-md hover:scale-110 transition"><i class="fas fa-plus text-xs"></i></button>
+                            <span class="font-bold w-4 text-center text-white">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.name}', -1)" class="cart-action-btn w-8 h-8 rounded-md bg-gradient-to-br from-red-700 to-red-900 text-white shadow-md hover:scale-110 transition"><i class="fas fa-minus text-xs"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalEl.innerText = `${total} ج`;
+        }
+
+        // ==========================================
+        //  إرسال الفاتورة كرسالة نصية منسقة للواتساب
+        // ==========================================
+        function handleCheckout() {
+            if (cart.length === 0) {
+                playSound('decrease');
+                showToast("السلة فارغة! الرجاء إضافة منتجات أولاً.");
+                return;
+            }
+
+            const nameInput = document.getElementById('customerName');
+            const cName = nameInput.value.trim();
+            const tNumInput = document.getElementById('tableNumber');
+            const tNum = tNumInput.value;
+            
+            if(!cName) {
+                playSound('decrease');
+                showToast("برجاء إدخال اسمك أولاً!");
+                nameInput.classList.add('shake-anim');
+                setTimeout(() => nameInput.classList.remove('shake-anim'), 400);
+                return;
+            }
+
+            if(!tNum) {
+                playSound('decrease');
+                showToast("برجاء إدخال رقم الطاولة أولاً!");
+                tNumInput.classList.add('shake-anim');
+                setTimeout(() => tNumInput.classList.remove('shake-anim'), 400);
+                return;
+            }
+
+            playSound('checkout');
+            showToast("جاري تحويلك للواتساب... 🚀");
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('ar-EG');
+
+            let orderMessage = `☕ *طلب جديد من المنيو* ☕\n\n`;
+            
+            orderMessage += `📋 *بيانات الطلب:*\n`;
+            orderMessage += `👤 الاسم: *${cName}*\n`;
+            orderMessage += `🪑 الطاولة: *${tNum}*\n`;
+            orderMessage += `⏰ الوقت: ${timeString} - ${dateString}\n\n`;
+            
+            orderMessage += `🛒 *الطلبات:*\n`;
+            
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                orderMessage += `🔸 *${item.name}*\n`;
+                orderMessage += `   العدد: ${item.quantity} | السعر: ${itemTotal} ج\n`;
+            });
+
+            orderMessage += `\n💵 *الحساب النهائي: ${totalPrice} ج*\n\n`;
+            orderMessage += `✨ في انتظار تجهيز الطلب ✨`;
+
+            const encodedMessage = encodeURIComponent(orderMessage);
+            const whatsappLink = `https://api.whatsapp.com/send/?phone=201140861519&text=${encodedMessage}&type=phone_number&app_absent=0`;
+            
+            setTimeout(() => {
+                window.open(whatsappLink, '_blank');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
